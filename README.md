@@ -4,7 +4,7 @@
 
 A machine learning project analyzing and predicting S&P 500 stock prices using LSTM (Long Short-Term Memory) and Support Vector Machine (SVM) models. The project explores both regression and classification formulations, compares raw vs. feature-engineered data, and uses grid search to tune hyperparameters for both models.
 
-📄 [Read the Full Report](Stock_Market_Analysis_and_Prediction_Project_Report_-_CSC_5800_-_Muhammad_Umar_Khan_-_hy1839_.pdf)
+
 
 ---
 
@@ -19,19 +19,6 @@ This project focuses on the **S&P 500** data file, which contains ~1,985 daily r
 - Dropped rows with missing/NaN values
 - Applied feature engineering: lagged close prices, daily returns, MA10/MA50, 10-day rolling volatility
 - Generated a discretized classification dataset (Up/Down labels) exported as `classification_data.csv`
-
----
-
-## Project Structure
-
-| File | Description |
-|---|---|
-| `projectcode.py` | Main pipeline: data loading, visualization, feature engineering, and LSTM regression (default + best regression params) |
-| `projectcodev2.py` | LSTM classification model using Up/Down labels with manual hyperparameter tuning |
-| `regrepylstm.py` | Grid search over LSTM hyperparameters for regression (look_back, units, dropout, batch size) |
-| `projectsvm.py` | SVM regression (SVR) and classification (SVC) using best tuned parameters (linear kernel, C=100) |
-| `svmgridbest.py` | Grid search over SVM hyperparameters for both SVR and SVC across rbf, poly, and linear kernels |
-| `classification_data.csv` | Feature-engineered dataset with Up/Down class labels, output of `projectcode.py` |
 
 ---
 
@@ -84,6 +71,5 @@ pip install pandas numpy matplotlib seaborn scikit-learn tensorflow keras-tuner 
 
 ## Notes
 
-- The dataset file `Processed_S&P.csv` is not included in this repo as it is derived from the CNNPred dataset. Download the original from the UCI link above and preprocess accordingly.
 - File paths in the scripts reference a local Windows path (`C:/Users/umark/...`) — update these to match your own environment before running.
 - LSTM and SVM experiments were run as separate programs; the classification variant used `classification_data.csv` while the regression variant used the processed S&P CSV directly.
